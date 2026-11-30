@@ -14,8 +14,8 @@ import (
 	"strings"
 
 	"github.com/jinguo998/agent-sessions/internal/domain"
-	_ "github.com/ncruces/go-sqlite3/driver"
-	_ "github.com/ncruces/go-sqlite3/embed"
+	"github.com/ncruces/go-sqlite3/driver"
+	"github.com/ncruces/go-sqlite3/ext/fts5"
 )
 
 const indexName = "conversation_summaries.db"
@@ -67,7 +67,7 @@ func openIndex(path string) (*sql.DB, error) {
 		}
 	}
 	u.RawQuery = params.Encode()
-	return sql.Open("sqlite3", u.String())
+	return driver.Open(u.String(), fts5.Register)
 }
 
 func readIndex(ctx context.Context, root string, entries map[string]summary) error {
