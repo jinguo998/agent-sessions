@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.4.0] - 2026-11-30
+
 ### Added
 
 - MIT `LICENSE` file and release archive packaging of `LICENSE`.
@@ -50,7 +52,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Zsh and Bash shell integration (`claude-sessions init`) with `cs` alias and `Ctrl+S` fuzzy picker binding.
 - Automated Linux and macOS (`amd64` / `arm64`) release archives with SHA-256 checksums via GitHub Actions.
 
-[Unreleased]: https://github.com/jinguo998/agent-sessions/compare/v0.3.0...HEAD
+[Unreleased]: https://github.com/jinguo998/agent-sessions/compare/v0.4.0...HEAD
+[0.4.0]: https://github.com/jinguo998/agent-sessions/compare/v0.3.0...v0.4.0
 [0.3.0]: https://github.com/jinguo998/agent-sessions/compare/v0.2.0...v0.3.0
 [0.2.0]: https://github.com/jinguo998/agent-sessions/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/jinguo998/agent-sessions/releases/tag/v0.1.0
