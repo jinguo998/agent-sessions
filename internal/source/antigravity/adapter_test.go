@@ -1,7 +1,6 @@
 package antigravity
 
 import (
-	"database/sql"
 	"errors"
 	"os"
 	"path/filepath"
@@ -12,6 +11,8 @@ import (
 
 	"github.com/jinguo998/agent-sessions/internal/domain"
 	"github.com/jinguo998/agent-sessions/internal/source"
+	"github.com/ncruces/go-sqlite3/driver"
+	"github.com/ncruces/go-sqlite3/ext/fts5"
 )
 
 func put(t *testing.T, path, content string) {
@@ -101,7 +102,7 @@ func TestIndexWithLiveWALAndIndexedHistory(t *testing.T) {
 		put(t, filepath.Join(root, "brain", id, ".system_generated", "logs", "transcript.jsonl"), `{"type":"USER_INPUT","content":"Hidden"}`)
 	}
 	path := filepath.Join(root, indexName)
-	db, err := sql.Open("sqlite3", path)
+	db, err := driver.Open(path, fts5.Register)
 	if err != nil {
 		t.Fatal(err)
 	}
